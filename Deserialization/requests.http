@@ -1,0 +1,53 @@
+### Automatic Deserialization in ASP.NET Core
+POST http://localhost:5134/auto
+Content-Type: application/json
+
+{
+    "userName": "JohnDoe",
+    "userAge": 30
+}
+
+### Basic Json Deserialization in ASP.NET Core
+POST http://localhost:5134/json 
+Content-Type: application/json
+
+{
+    "userName": "JaneDoe",
+    "userAge": 25
+}
+
+### XML Request
+POST http://localhost:5134/xml
+Content-Type: application/xml
+
+<Person>
+    <UserName>XmlUser</UserName>
+    <UserAge>40</UserAge>
+</Person> 
+
+### Missing age Json Deserialization in ASP.NET Core
+POST http://localhost:5134/json 
+Content-Type: application/json
+
+{
+    "userName": "JaneDoe"
+}
+
+### Custom JsonSerializerOptions in ASP.NET Core
+POST http://localhost:5134/custom-options
+Content-Type: application/json
+
+{
+    "userName": "JohnDoe",
+    "userAge": 30,
+    "extraProperty": "This should cause an error"
+}
+
+### XML Deserialization in ASP.NET Core
+POST http://localhost:5134/xml
+Content-Type: application/json
+
+{
+    "userName": "JaneDoe",
+    "userAge": 25
+}
